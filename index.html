@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="author" content="Wyattari">
+    <meta name="description" content="Wyattari is a Unity game developer generalist who loves making fun interactive VR experiences with multiple apps published on Steam and Itch.io">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <title>Wyattari</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link href="css/style.css" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="canonical" href="https://www.wyattari.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+    
+    <meta property="og:site_name" content="Wyattari">
+    <meta property="og:title" content="Wyattari - game developer">
+    <meta property="og:url" content="https://www.wyattari.com">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Wyattari is a Unity game developer who loves making fun interactive VR experiences with multiple apps published on Steam and Itch.io">
+
+    <meta itemprop="name" content="Wyattari">
+    <meta itemprop="url" content="https://www.wyattari.com">
+    <meta itemprop="description" content="Wyattari is a Unity game developer who loves making fun interactive VR experiences with multiple apps published on Steam and Itch.io">
+
+    <meta name="twitter:title" content="Wyattari - game developer">
+    <meta name="twitter:url" content="https://www.wyattari.com">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:description" content="Wyattari is a Unity game developer who loves making fun interactive VR experiences with multiple apps published on Steam and Itch.io">
+    
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-61XZDWF8F4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'G-61XZDWF8F4');
+    </script>
+
+</head>
+<body>
+
+    <script>
+        var activeProject = null;
+        var activeVideo = null;
+        function showHideDescription(description, video) {
+            var clickedProject = $('#' + description);
+            var clickedVid = document.getElementById(video);
+            var closed = clickedProject.css({ height: '0px' }).height();
+            var open = clickedProject.css({ height: 'auto' }).height();
+
+            if (activeProject == null) {
+                clickedProject.css({ height: closed }).animate({ height: open }, 250);
+                activeProject = clickedProject;
+                clickedVid.play();
+                activeVideo = clickedVid;
+            } else if (clickedProject[0].id === activeProject[0].id) {
+                clickedProject.css({ height: open }).animate({ height: closed }, 250);
+                activeProject = null;
+                clickedVid.pause();
+            } else {
+                activeProject.css({ height: open }).animate({ height: closed }, 250);
+                clickedProject.css({ height: closed }).animate({ height: open }, 250);
+                activeProject = clickedProject;
+                activeVideo.pause();
+                clickedVid.play();
+                activeVideo = clickedVid;
+            }
+        }
+    </script>
+
+    <div id="container">
+        <div id="left-bar">
+            <div id="left-center">
+                <img src="images/itsme.png" style="user-select: none;" draggable="false">
+                Welcome to my page. <br>
+                <div id="left-text">
+                    Click around to check out some of my projects. <br><br> I'm currently working on a videogame. <br><br> If you're looking for managed services or help with development, feel free to send me an email.
+                </div>
+                <img src="images/dividerline.png">
+                <div id="socials">
+                    <a href="mailto:hello@wyattari.com" target="_blank" rel="noopener noreferrer"><img src="images/mail.png"></a>
+                    <a href="https://bsky.app/profile/wyattari.bsky.social" target="_blank" rel="noopener noreferrer"><img src="images/bluesky-export.png"></a>
+                    <a href="https://www.linkedin.com/in/wyatt-strain-78596912/" target="_blank" rel="noopener noreferrer"><img src="images/linkedin.png"></a>
+                    <a href="https://www.instagram.com/wyattari/" target="_blank" rel="noopener noreferrer"><img src="images/instagram.png"></a>
+                    <a href="https://wyattari.itch.io/" target="_blank" rel="noopener noreferrer"><img src="images/itch.png"></a>
+                </div>
+            </div>
+        </div>
+        <div id="top-bar">
+            <div id="me"><img src="images/topbarWebsite.png" style="user-select: none;" draggable="false" ></div>
+            <div id="welcome">Welcome to my page.</div>
+            <div id="top-socials">
+                <a href="mailto:hello@wyattari.com" target="_blank" rel="noopener noreferrer"><img src="images/mail.png"></a>
+                <a href="https://bsky.app/profile/wyattari.bsky.social" target="_blank" rel="noopener noreferrer"><img src="images/bluesky-export.png"></a>
+                <a href="https://www.linkedin.com/in/wyatt-strain-78596912/" target="_blank" rel="noopener noreferrer"><img src="images/linkedin.png"></a>
+                <a href="https://www.instagram.com/wyattari/" target="_blank" rel="noopener noreferrer"><img src="images/instagram.png"></a>
+                <a href="https://wyattari.itch.io/" target="_blank" rel="noopener noreferrer"><img src="images/itch.png"></a>
+            </div>
+        </div>
+        <div id="content">
+
+            <div class="project">
+                <div class="project-wrapper" onclick="showHideDescription('description08', 'video08')">
+                    <video class="video" id="video08" loop>
+                        <source src="images/groth.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="project-right">
+                        <div class="project-title">GROTH</div>
+                        <div class="project-subtitle">Play as a growing demon through three stages of things trying to shrink you</div>
+                    </div>
+                    <div class="project-line"></div>
+                </div>
+                <div class="project-description" id="description08">This game was made in a weekend for the <a href="https://itch.io/jam/vr-jam-2021">VR Jam 2021</a> with the theme "Small World." The perfect score, sound effects, title art, and lore was created by <a href="https://www.francisroberts.us/">Francis Roberts</a>. Also thanks to <a href="https://twitter.com/hotavocadoapps">Dan Colman</a> for some help with programming.<br><br><a href="https://wyattari.itch.io/groth">Play it on PCVR or Oculus Quest here!</a><br><br>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-wrapper" onclick="showHideDescription('description07', 'video07')">
+                    <video class="video" id="video07" loop>
+                        <source src="images/trailer.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="project-right">
+                        <div class="project-title">TRAILERS</div>
+                        <div class="project-subtitle">In-engine trailer development</div>
+                    </div>
+                    <div class="project-line"></div>
+                </div>
+                <div class="project-description" id="description07">Developed in-engine tools and used them to create trailers for products published on the Playstation & Oculus stores. You can check out my open source VR camera smoothing tool <a href="https://github.com/Wyattari/VRSmoothCamUnity">here</a>.<br><br>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-wrapper" onclick="showHideDescription('description06', 'video06')">
+                    <video class="video" id="video06" loop>
+                        <source src="images/onirogu.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="project-right">
+                        <div class="project-title">ONIROGU</div>
+                        <div class="project-subtitle">You're a ninja fighting demon logs</div>
+                    </div>
+                    <div class="project-line"></div>
+                </div>
+                <div class="project-description" id="description06">This game was made in 7 days for the <a href="https://itch.io/jam/vr-jam-2020">VR Jam 2020</a>.<br><br>I went into this jam wanting to make a really fun throwing mechanic. A little auto-aim and super-strength really brings out your inner ninja.<br><br>You can watch the <a href="https://www.youtube.com/watch?v=7xwwGHeRNfg">trailer here</a>, or <a href="https://wyattari.itch.io/onirogu">play it yourself</a>.<br><br>Ultra credits to <a href="https://twitter.com/TullisNathan">Nathan Tullis</a> for help with production, art, and design. And the amazing score was produced by <a href="https://www.alexandrejannuzzi.com">Alexandre Jannuzzi</a>.<br><br>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-wrapper" onclick="showHideDescription('description05', 'video05')">
+                    <video class="video" id="video05" loop>
+                        <source src="images/memorypalace.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="project-right">
+                        <div class="project-title">MEMORY PALACE</div>
+                        <div class="project-subtitle">How you remember that song</div>
+                    </div>
+                    <div class="project-line"></div>
+                </div>
+                <div class="project-description" id="description05">More retro! This one was for Global Game Jam 2021. You solve puzzles by lining up little birds to play more and more layers of a song. I used a LUT with the DOOM color pallette, and animated the birds with Unity's Playable Director.<br><br>The architecture, puzzles, programming, and music are awesome, courtesy of Janice Kwok, Carl Larsson, & <a href="https://alexcap.mx/">Alex Cap</a>.<br><br>You can <a href="https://wyattari.itch.io/memory-palace">download it here</a>.<br><br>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-wrapper" onclick="showHideDescription('description04', 'video04')">
+                    <video class="video" id="video04" loop>
+                        <source src="images/storymode.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="project-right">
+                        <div class="project-title">STORY MODE</div>
+                        <div class="project-subtitle">It's a YouTube channel</div>
+                    </div>
+                    <div class="project-line"></div>
+                </div>
+                <div class="project-description" id="description04">I help produce videos about the art of storytelling in video games. I work with a great team and I'm learning tons about the medium from some absolute legends.<br><br>You can watch our launch video about <a href="https://www.youtube.com/watch?v=5gvVp9cP8xc">The Witcher 3 here</a>.<br><br>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-wrapper" onclick="showHideDescription('description03', 'video03')">
+                    <video class="video" id="video03" loop>
+                        <source src="images/jetbikehero.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="project-right">
+                        <div class="project-title">JETBIKE HERO</div>
+                        <div class="project-subtitle">My vision of VR co-op</div>
+                    </div>
+                    <div class="project-line"></div>
+                </div>
+                <div class="project-description" id="description03">Made for the 2020 Oculus Start game jam in a litle over a week, this was my proof of concept for a co-op multiplayer VR game. It's basically Star Fox in VR with friends working different parts of your ship. The steering was really fun to figure out—it works like a standing jet ski, but forward/back moves you up/down.<br><br>You can watch a full playthrough <a href="https://www.youtube.com/watch?v=vhhm0DE1sQw">here</a>.<br><br>The wonderfully fitting music was created by <a href="https://www.instagram.com/spacecastlemusic/">SpaceCastle</a>.<br><br>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-wrapper" onclick="showHideDescription('description02', 'video02')">
+                    <video class="video" id="video02" loop>
+                        <source src="images/asteri.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="project-right">
+                        <div class="project-title">ASTERI</div>
+                        <div class="project-subtitle">A comfy supernova co-op</div>
+                    </div>
+                    <div class="project-line"></div>
+                </div>
+                <div class="project-description" id="description02">Built around the amazing score and sound effects created by <a href="https://alexcap.mx/">Alex Cap</a>, each stage unlocks a new layer of music. We went for simplified graphics that helped support the mood.<br><br>You can watch a <a href="https://www.youtube.com/watch?v=TopuWNcycZI">full playthrough here</a>, or play it in your <a href="https://wyattari.itch.io/asteri">browser here</a>.<br><br>It's also multiplayer! As many controllers you can hook up locally or remotely via Parsec let's you restart the universe with friends.<br><br>
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-wrapper" onclick="showHideDescription('description01', 'video01')">
+                    <video class="video" id="video01" loop>
+                        <source src="images/homewardduck.mp4#t=0.001" type="video/mp4">
+                    </video>
+                    <div class="project-right">
+                        <div class="project-title">HOMEWARD DUCK</div>
+                        <div class="project-subtitle">Lemmings in space</div>
+                    </div>
+                    <div class="project-line"></div>
+                </div>
+                <div class="project-description" id="description01">Initially made in a weekend for GGJ2019 with a huge team of great devs. I cleaned things up and <a href="https://store.steampowered.com/app/1065110/Homeward_Duck/">published it on Steam</a>.<br><br>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="author" content="Videomantic Games">
+    <meta name="description" content="Making VR Games">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <title>Videomantic Games</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link href="css/style.css" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="canonical" href="https://www.wyattari.com/videomanticgames">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+
+    <meta property="og:site_name" content="Videomantic Games">
+    <meta property="og:title" content="Videomantic Games - a videogame company">
+    <meta property="og:url" content="https://www.wyattari.com/videomanticgames">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Making VR Games">
+
+    <meta itemprop="name" content="Videomantic Games">
+    <meta itemprop="url" content="https://www.wyattari.com/videomanticgames">
+    <meta itemprop="description" content="Making VR Games">
+
+    <meta name="twitter:title" content="Videomantic Games - a videogame company">
+    <meta name="twitter:url" content="https://www.wyattari.com/videomanticgames">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:description" content="Making VR Games">
+    
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-61XZDWF8F4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'G-61XZDWF8F4');
+    </script>
+
+</head>
+<body>
+
+    <script>
+        var activeProject = null;
+        var activeVideo = null;
+        function showHideDescription(description, video) {
+            var clickedProject = $('#' + description);
+            var clickedVid = document.getElementById(video);
+            var closed = clickedProject.css({ height: '0px' }).height();
+            var open = clickedProject.css({ height: 'auto' }).height();
+
+            if (activeProject == null) {
+                clickedProject.css({ height: closed }).animate({ height: open }, 250);
+                activeProject = clickedProject;
+                clickedVid.play();
+                activeVideo = clickedVid;
+            } else if (clickedProject[0].id === activeProject[0].id) {
+                clickedProject.css({ height: open }).animate({ height: closed }, 250);
+                activeProject = null;
+                clickedVid.pause();
+            } else {
+                activeProject.css({ height: open }).animate({ height: closed }, 250);
+                clickedProject.css({ height: closed }).animate({ height: open }, 250);
+                activeProject = clickedProject;
+                activeVideo.pause();
+                clickedVid.play();
+                activeVideo = clickedVid;
+            }
+        }
+    </script>
+
+    <div id="container">
+        <div id="left-bar">
+            <div id="left-center">
+                <img src="images/logo.png" style="user-select: none;" draggable="false">
+                Videomantic Games
+                <div id="left-text">
+                    A game company making virtual reality games.
+                </div>
+                <img src="images/dividerline.png">
+                <div id="socials">
+                    <a href="mailto:hello@wyattari.com" target="_blank" rel="noopener noreferrer"><img src="images/mail.png"></a>
+                    <a href="https://twitter.com/videomanticgame" target="_blank" rel="noopener noreferrer"><img src="images/twitter.png"></a>
+				</div>
+            </div>
+        </div>
+        <div id="top-bar">
+            <div id="me"><img src="images/logo.png" style="user-select: none;" draggable="false" ></div>
+            <div id="welcome">&emsp;&emsp;&emsp;Videomantic Games</div>
+            <div id="top-socials">
+				<a href="mailto:hello@wyattari.com" target="_blank" rel="noopener noreferrer"><img src="images/mail.png"></a>
+				<a href="https://twitter.com/videomanticgame" target="_blank" rel="noopener noreferrer"><img src="images/twitter.png"></a>
+		    </div>
+        </div>
+        <div id="content">
+
+            <div class="project">
+                <div class="project-wrapper">
+                    <div class="project-right">
+                        <div class="project-title">Under construction</div>
+                        <div class="project-subtitle">workin hard over here</div>
+                    </div>
+                    <div class="project-line"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
